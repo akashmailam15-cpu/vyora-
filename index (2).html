@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VYORA | Bring VYORA to Your Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@600&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #08090b;
+    --surface: #111317;
+    --card: #17191e;
+    --border: #292b30;
+    --gold-border: #4a3f28;
+    --gold: #d6b56d;
+    --gold-2: #b99750;
+    --text: #f5f3ee;
+    --muted: #a5a5a5;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-head: 'Manrope', 'Inter', system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+  }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 16px;
+  }
+  .h2 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.8px;
+    color: var(--text);
+  }
+  .h3 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.1px;
+    color: var(--text);
+  }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text); }
+  .muted { color: var(--muted); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: opacity .2s ease, background .2s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { opacity: .88; }
+  .btn-gold { background: var(--gold); color: #08090b; padding: 14px 24px; }
+  .btn-gold-lg { background: var(--gold); color: #08090b; padding: 16px 32px; }
+  .btn-ghost { background: var(--card); color: var(--text); border-color: var(--border); padding: 14px 25px; }
+  .btn-nav { background: var(--gold); color: #08090b; padding: 10px 24px; }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(8, 9, 11, .95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand-name {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--muted);
+    transition: color .2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(circle at 50% 50%, rgba(214,181,109,.08) 0, rgba(214,181,109,0) 45%),
+      var(--bg);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: -96px;
+    top: -96px;
+    width: 640px;
+    height: 640px;
+    background: radial-gradient(circle, rgba(214,181,109,.14) 0%, rgba(214,181,109,0) 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 48px;
+    align-items: center;
+    padding: 96px 32px;
+  }
+  .hero-copy {
+    grid-column: 1 / span 7;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    background: var(--card);
+    border: 1px solid var(--gold-border);
+    border-radius: 9999px;
+    padding: 7px 13px;
+  }
+  .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 62px;
+    letter-spacing: -1.5px;
+    color: var(--text);
+  }
+  .hero h1 .serif {
+    display: block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+    line-height: 64px;
+    margin-top: 8px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 8px; }
+  .hero-visual {
+    grid-column: 8 / span 5;
+    justify-self: center;
+    width: 100%;
+    max-width: 448px;
+  }
+  .sculpture {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 24px;
+    border: 1px solid var(--gold-border);
+    background:
+      radial-gradient(circle at 55% 40%, rgba(214,181,109,.35) 0%, rgba(214,181,109,0) 35%),
+      linear-gradient(160deg, #1a1c22 0%, #0b0c0f 55%, #2a2110 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sculpture svg.ring { position: absolute; width: 70%; opacity: .9; }
+  .sculpture-footer {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(41,43,48,.8);
+    padding-top: 17px;
+    font-size: 12px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .sculpture-footer span:last-child { color: var(--gold); letter-spacing: .4px; }
+
+  /* ---------- About ---------- */
+  .about { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .split {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+    padding: 96px 32px;
+  }
+  .about-title { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 8px; }
+  .about-copy {
+    grid-column: 5 / span 8;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .about-copy p.lead { max-width: 738px; }
+  .about-copy p.body { max-width: 615px; color: var(--muted); font-size: 15px; line-height: 24px; }
+
+  /* ---------- Workshop ---------- */
+  .workshop { background: var(--bg); border-bottom: 1px solid var(--border); }
+  .section-pad { padding: 96px 32px; display: flex; flex-direction: column; gap: 32px; }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .section-head .title-block { display: flex; flex-direction: column; gap: 8px; max-width: 672px; }
+  .section-head .side-copy { max-width: 448px; color: var(--muted); font-size: 15px; line-height: 24px; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 33px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .card-head .label { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); line-height: 16px; }
+  .card-head .num {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 32px;
+    letter-spacing: -.5px;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+  .card-head .material-symbols-outlined { color: var(--gold); }
+  .card-body { display: flex; flex-direction: column; gap: 8px; }
+  .card-body p.desc { color: var(--muted); font-size: 15px; line-height: 24px; }
+  .card .divider { width: 48px; height: 1px; background: var(--gold-2); }
+
+  /* ---------- Why VYORA ---------- */
+  .why { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .why-head { display: flex; flex-direction: column; gap: 8px; max-width: 672px; }
+  .why-grid { display: flex; gap: 32px; padding-top: 8px; }
+  .why-item {
+    flex: 1 1 0;
+    min-width: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .why-item .material-symbols-outlined { color: var(--gold); font-size: 20px; }
+  .why-item p.desc { color: var(--muted); font-size: 15px; line-height: 24px; }
+
+  /* ---------- Institutional CTA ---------- */
+  .cta-wrap { background: var(--bg); padding: 96px 112px; }
+  .cta-card {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--gold-border);
+    border-radius: 24px;
+    padding: 65px;
+  }
+  .cta-copy { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 16px; }
+  .cta-copy p.desc { max-width: 738px; color: var(--muted); font-size: 18px; line-height: 28px; }
+  .cta-side {
+    grid-column: 9 / span 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .price-row { display: flex; align-items: center; gap: 8px; }
+  .price {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 62px;
+    letter-spacing: -1.5px;
+    color: var(--gold);
+  }
+  .price-note { font-size: 13px; color: var(--muted); line-height: 20px; }
+  .cta-fine { max-width: 320px; text-align: right; color: var(--muted); font-size: 13px; line-height: 20px; }
+
+  /* ---------- Registration form ---------- */
+  .register { background: var(--bg); border-top: 1px solid var(--border); padding: 96px 32px; }
+  .register-wrap { max-width: 768px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+  .reg-head { display: flex; flex-direction: column; gap: 16px; }
+  .reg-head p.intro { color: var(--muted); font-size: 15px; line-height: 24px; }
+  .reg-head p.intro .req { color: var(--gold); }
+  .progress { display: flex; gap: 16px; padding-top: 8px; }
+  .progress-step { flex: 1 1 0; display: flex; flex-direction: column; gap: 4px; }
+  .progress-bar { height: 4px; border-radius: 9999px; background: var(--border); }
+  .progress-step.active .progress-bar { background: var(--gold); }
+  .progress-label { font-size: 12px; letter-spacing: .4px; color: var(--muted); line-height: 16px; }
+  .progress-step.active .progress-label { color: var(--gold); }
+
+  .form-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 33px;
+  }
+  .step { display: none; }
+  .step.active { display: block; }
+  .fieldset-title {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--text);
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  .field label { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--text); }
+  .field label .req { color: var(--gold); }
+  .field input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 17px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s;
+    width: 100%;
+  }
+  .field input::placeholder { color: var(--muted); opacity: .8; }
+  .field input:focus { border-color: var(--gold-border); }
+  .field input:focus-visible { box-shadow: 0 0 0 2px rgba(214,181,109,.35); }
+  .field .hint { font-size: 13px; line-height: 20px; color: var(--muted); }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .step-actions { display: flex; justify-content: flex-end; padding-top: 8px; }
+  .fee-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .fee-box .summary { font-size: 13px; color: var(--muted); line-height: 20px; }
+  .fee-box .summary strong { color: var(--text); font-weight: 600; font-size: 15px; display: block; }
+  .fee-box .amount { font-family: var(--font-head); font-weight: 700; font-size: 32px; color: var(--gold); }
+  .status-msg { display: none; margin-top: 16px; font-size: 14px; line-height: 20px; color: #e8a0a0; }
+  .status-msg.show { display: block; }
+  .step-actions .back {
+    background: none; border: 0; color: var(--muted); cursor: pointer;
+    font-family: var(--font-body); font-size: 14px; margin-right: auto;
+  }
+  .step-actions .back:hover { color: var(--text); }
+
+  /* ---------- Success ---------- */
+  .success { display: none; }
+  .success.show { display: block; }
+  .success-card {
+    background: var(--surface);
+    border: 1px solid var(--gold-border);
+    border-radius: 24px;
+    padding: 49px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .success-top { display: flex; flex-direction: column; gap: 16px; }
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--gold-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .success-icon .material-symbols-outlined { color: var(--gold); font-size: 32px; }
+  .success-top .eyebrow { margin-bottom: 4px; }
+  .success-top h2 { font-family: var(--font-head); font-weight: 600; font-size: 40px; line-height: 48px; letter-spacing: -.8px; }
+  .success-top p { max-width: 615px; color: var(--muted); font-size: 15px; line-height: 24px; }
+  .ref-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .ref-box .k { font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); line-height: 16px; margin-bottom: 4px; }
+  .ref-box .v { font-family: var(--font-head); font-weight: 600; font-size: 20px; line-height: 28px; color: var(--gold); }
+  .ref-box .v.plain { color: var(--text); font-family: var(--font-body); font-weight: 600; font-size: 16px; line-height: 24px; }
+  .next { border-top: 1px solid var(--border); padding-top: 25px; display: flex; flex-direction: column; gap: 16px; }
+  .next h3 { font-family: var(--font-head); font-weight: 600; font-size: 16px; line-height: 24px; color: var(--text); }
+  .next ol { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .next li { display: flex; gap: 16px; }
+  .next li .n { font-size: 12px; letter-spacing: .4px; color: var(--gold); font-weight: 500; padding-top: 2px; min-width: 16px; }
+  .next li .t { font-size: 13px; line-height: 20px; color: var(--muted); }
+  .home-link {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 25px;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 32px;
+    flex-wrap: wrap;
+  }
+  .footer-brand { display: flex; flex-direction: column; gap: 4px; }
+  .footer-brand .row { display: flex; align-items: center; gap: 8px; }
+  .footer-brand .name {
+    font-family: var(--font-head); font-weight: 600; font-size: 16px; letter-spacing: 1.6px; color: var(--text);
+  }
+  .footer-brand .sub { font-size: 13px; color: var(--muted); line-height: 20px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .footer-links a { font-size: 13px; color: var(--muted); transition: color .2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-links a.highlight { color: var(--gold); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1100px) {
+    .nav-links { gap: 20px; }
+    .hero h1 { font-size: 46px; line-height: 52px; }
+    .hero h1 .serif { font-size: 46px; line-height: 52px; }
+    .h2, .success-top h2 { font-size: 34px; line-height: 42px; }
+    .cta-wrap { padding: 96px 32px; }
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .menu-btn { display: inline-flex; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      right: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 32px;
+      gap: 18px;
+    }
+    .hero-grid { grid-template-columns: 1fr; padding: 64px 24px; gap: 40px; }
+    .hero-copy, .hero-visual { grid-column: auto; }
+    .hero-visual { max-width: 448px; }
+    .split { grid-template-columns: 1fr; padding: 64px 24px; gap: 24px; }
+    .about-title, .about-copy { grid-column: auto; }
+    .section-pad { padding: 64px 24px; }
+    .cards { grid-template-columns: 1fr; }
+    .why-grid { flex-direction: column; gap: 24px; }
+    .cta-wrap { padding: 64px 24px; }
+    .cta-card { grid-template-columns: 1fr; padding: 36px 28px; }
+    .cta-copy, .cta-side { grid-column: auto; }
+    .cta-side { align-items: flex-start; }
+    .cta-fine { text-align: left; }
+    .register { padding: 64px 24px; }
+    .success-card { padding: 32px 24px; }
+    .footer-inner { padding: 28px 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 20px; }
+    .nav { height: 64px; }
+    .nav-links.open { top: 64px; }
+    .brand-name { font-size: 18px; }
+    .hero h1 { font-size: 38px; line-height: 44px; letter-spacing: -1px; }
+    .hero h1 .serif { font-size: 38px; line-height: 44px; }
+    .lead { font-size: 16px; line-height: 26px; }
+    .h2, .success-top h2 { font-size: 28px; line-height: 36px; }
+    .price { font-size: 44px; line-height: 50px; }
+    .field-row { grid-template-columns: 1fr; gap: 0; }
+    .form-card { padding: 22px; }
+    .ref-box { grid-template-columns: 1fr; }
+    .progress { gap: 10px; }
+    .progress-label { font-size: 11px; }
+    .hero-actions .btn { width: 100%; }
+    .step-actions .btn { width: 100%; }
+    .step-actions .back { width: 100%; text-align: center; margin: 0 0 12px 0; }
+    .fee-box { flex-direction: column; align-items: flex-start; }
+    .footer-links { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container nav">
+    <a href="#top" class="brand" aria-label="VYORA home">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M14 2 L26 24 H2 Z" stroke="#d6b56d" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M14 10 L20 22 H8 Z" fill="#d6b56d" opacity=".85"/>
+      </svg>
+      <span class="brand-name">VYORA</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#top" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#workshop">Our Workshop</a>
+      <a href="#why">Why VYORA</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <a href="#register" class="btn btn-nav">Register Now</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="pill">
+            <span class="pill-dot"></span>
+            <span class="eyebrow" style="letter-spacing:1.2px;">VYORA EDUCATION &amp; INNOVATION</span>
+          </span>
+          <h1>
+            Your Degree Is Just
+            The Beginning.
+            <span class="serif">Your Potential Has No Ceiling.</span>
+          </h1>
+          <p class="lead muted">Bridging the gap between classroom learning and real-world possibilities.</p>
+          <div class="hero-actions">
+            <a href="#register" class="btn btn-gold-lg">
+              Bring VYORA to Your College
+              <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+            </a>
+            <a href="#about" class="btn btn-ghost">Explore Our Approach</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="sculpture">
+            <svg class="ring" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <ellipse cx="100" cy="100" rx="90" ry="34" stroke="#d6b56d" stroke-width="2" opacity=".7" transform="rotate(-18 100 100)"/>
+              <ellipse cx="100" cy="100" rx="78" ry="26" stroke="#d6b56d" stroke-width="1.2" opacity=".45" transform="rotate(24 100 100)"/>
+              <path d="M100 30 L128 130 L100 170 L72 130 Z" fill="#0c0d10" stroke="#d6b56d" stroke-width="1" opacity=".95"/>
+              <path d="M100 30 L100 170" stroke="#d6b56d" stroke-width="1.2" opacity=".8"/>
+            </svg>
+            <div class="sculpture-footer">
+              <span>Campus Innovation Initiative</span>
+              <span>3-Day Intensive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="split">
+        <div class="about-title">
+          <span class="eyebrow">ABOUT VYORA</span>
+          <h2 class="h2">Education<br>Designed for What<br>Comes Next.</h2>
+        </div>
+        <div class="about-copy">
+          <p class="lead">Academic degrees build foundational knowledge, yet graduates often enter the workplace without structured exposure to real-world problem solving, interdisciplinary execution, and industry standards.</p>
+          <p class="body">VYORA partners directly with progressive colleges and universities to deliver focused, high-rigor campus workshops that transform how students think, build, and articulate their capabilities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORKSHOP ============ -->
+  <section class="workshop" id="workshop">
+    <div class="container">
+      <div class="section-pad">
+        <div class="section-head">
+          <div class="title-block">
+            <span class="eyebrow">OUR WORKSHOP</span>
+            <h2 class="h2">Three Days of Focused<br>Transformation.</h2>
+          </div>
+          <p class="side-copy">A progressive, campus-hosted curriculum taking students from foundational clarity to real-world execution.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <div class="label">Day</div>
+                <div class="num">01</div>
+              </div>
+              <span class="material-symbols-outlined">architecture</span>
+            </div>
+            <div class="card-body">
+              <h3 class="h3">Foundations of Real-World Thinking</h3>
+              <p class="desc">Deconstruct industry challenges and shift from passive syllabus recall to structured first-principles reasoning.</p>
+            </div>
+            <div class="divider"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <div class="label">Day</div>
+                <div class="num">02</div>
+              </div>
+              <span class="material-symbols-outlined">hub</span>
+            </div>
+            <div class="card-body">
+              <h3 class="h3">Applied Problem Solving &amp; Systems</h3>
+              <p class="desc">Work in interdisciplinary teams on live case simulations, guided by practitioner frameworks and rapid feedback loops.</p>
+            </div>
+            <div class="divider"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <div class="label">Day</div>
+                <div class="num">03</div>
+              </div>
+              <span class="material-symbols-outlined">workspace_premium</span>
+            </div>
+            <div class="card-body">
+              <h3 class="h3">Execution, Pitching &amp; Career Readiness</h3>
+              <p class="desc">Present capstone solutions with executive clarity and leave with a personalized roadmap for industry readiness.</p>
+            </div>
+            <div class="divider"></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY VYORA ============ -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="section-pad">
+        <div class="why-head">
+          <span class="eyebrow">WHY VYORA</span>
+          <h2 class="h2">Built for Institutional<br>Trust and Student Impact.</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-item">
+            <span class="material-symbols-outlined">verified_user</span>
+            <h3 class="h3">Practitioner-Led Rigor</h3>
+            <p class="desc">Every session is facilitated by active builders and educators who translate current industry expectations into clear student habits.</p>
+          </div>
+          <div class="why-item">
+            <span class="material-symbols-outlined">school</span>
+            <h3 class="h3">Seamless Campus Integration</h3>
+            <p class="desc">Tailored to your academic calendar, department disciplines, and student cohort size without disrupting core coursework.</p>
+          </div>
+          <div class="why-item">
+            <span class="material-symbols-outlined">insights</span>
+            <h3 class="h3">Measurable Outcomes</h3>
+            <p class="desc">Institutions receive post-workshop cohort insights, participation benchmarks, and actionable next steps for placement cells.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTITUTIONAL CTA ============ -->
+  <section class="cta-wrap">
+    <div class="cta-card">
+      <div class="cta-copy">
+        <span class="eyebrow">INSTITUTIONAL PARTNERSHIP</span>
+        <h2 class="h2">Your College Could Be<br>Our Next Destination.</h2>
+        <p class="desc">Start a conversation with VYORA. Register your institution and explore how we can create a meaningful learning experience for your students.</p>
+      </div>
+      <div class="cta-side">
+        <div class="price-row">
+          <span class="price">₹1</span>
+          <span class="price-note">Registration</span>
+        </div>
+        <a class="btn btn-gold" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">
+          Start Registration — ₹1
+          <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+        </a>
+        <p class="cta-fine">Interest registration fee. Workshop pricing and scheduling will be discussed separately.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REGISTRATION FORM ============ -->
+  <section class="register" id="register">
+    <div class="register-wrap">
+
+      <div class="reg-head" id="regHead">
+        <span class="eyebrow">INSTITUTIONAL INTEREST REGISTRATION</span>
+        <h2 class="h2">Bring VYORA to Your Campus.</h2>
+        <p class="intro">Share your details below. Required fields are marked with <span class="req">*</span>.</p>
+        <div class="progress" id="progress">
+          <div class="progress-step active" data-step="1">
+            <div class="progress-bar"></div>
+            <div class="progress-label">01 · Your Details</div>
+          </div>
+          <div class="progress-step" data-step="2">
+            <div class="progress-bar"></div>
+            <div class="progress-label">02 · Coordinator &amp; ₹1 Fee</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card" id="formCard">
+        <!-- Step 1 -->
+        <form class="step active" id="step1" novalidate>
+          <h3 class="fieldset-title">Your Details</h3>
+
+          <div class="field">
+            <label for="name">Full Name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" placeholder="e.g., Akash Kumar" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" placeholder="e.g., name@college.edu" autocomplete="email" required />
+            <span class="hint">We will send your registration confirmation here.</span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" placeholder="e.g., 9876543210" autocomplete="tel" inputmode="tel" required />
+          </div>
+
+          <div class="step-actions">
+            <button type="submit" class="btn btn-gold">
+              Continue
+              <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Step 2 -->
+        <div class="step" id="step2">
+          <h3 class="fieldset-title">Coordinator &amp; ₹1 Fee</h3>
+
+          <div class="fee-box">
+            <div class="summary">
+              <strong>Interest registration fee</strong>
+              Workshop pricing and scheduling will be discussed separately.
+            </div>
+            <div class="amount">₹1</div>
+          </div>
+
+          <p class="muted" style="font-size:14px;margin-bottom:24px;">Registering as <strong id="reviewName" style="color:var(--text);font-weight:600;"></strong> (<span id="reviewEmail"></span>, <span id="reviewPhone"></span>).</p>
+
+          <div class="step-actions">
+            <button type="button" class="back" id="backBtn">← Back</button>
+            <button type="button" class="btn btn-gold" id="payBtn">
+              Pay ₹1 &amp; Confirm
+              <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+            </button>
+          </div>
+          <p class="status-msg" id="errorMsg">Something went wrong while saving your registration. Please check your connection and try again.</p>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="success" id="successView">
+        <div class="success-card">
+          <div class="success-top">
+            <div class="success-icon">
+              <span class="material-symbols-outlined">check_circle</span>
+            </div>
+            <span class="eyebrow">REGISTRATION RECEIVED</span>
+            <h2>Your Institution Is Confirmed.</h2>
+            <p>Thank you for initiating a partnership conversation with VYORA. Your ₹1 interest registration has been recorded.</p>
+          </div>
+
+          <div class="ref-box">
+            <div>
+              <div class="k">Registration Reference</div>
+              <div class="v" id="refCode">VYR-2026-0000</div>
+            </div>
+            <div>
+              <div class="k">Registered By</div>
+              <div class="v plain" id="successName"></div>
+            </div>
+          </div>
+
+          <div class="next">
+            <h3>What Happens Next</h3>
+            <ol>
+              <li><span class="n">01</span><span class="t">Our academic partnerships team reviews your institution's profile and cohort details within 48 hours.</span></li>
+              <li><span class="n">02</span><span class="t">We schedule a 20-minute discovery call with your designated coordinator to align on workshop dates and student disciplines.</span></li>
+              <li><span class="n">03</span><span class="t">You receive a tailored 3-day workshop syllabus and institutional pricing proposal for final approval.</span></li>
+            </ol>
+          </div>
+
+          <a href="#top" class="home-link">
+            <span class="material-symbols-outlined" style="font-size:16px;">arrow_back</span>
+            Return to Homepage
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="row">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2 L26 24 H2 Z" stroke="#d6b56d" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M14 10 L20 22 H8 Z" fill="#d6b56d" opacity=".85"/>
+        </svg>
+        <span class="name">VYORA</span>
+      </div>
+      <div class="sub">Modern Education &amp; Innovation Company · partnerships@vyora.edu.in</div>
+    </div>
+    <nav class="footer-links">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#workshop">Our Workshop</a>
+      <a href="#why">Why VYORA</a>
+      <a href="#register" class="highlight">Register Institution</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // ===== Configuration =====
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7pXsrdxKi2lnteLfgoc5203bmWby0KPQMYMGxmtXwsSOcM58-4e3iU4mXuwglnaqvhw/exec";
+  const PAYMENT_URL = "https://payments.cashfree.com/forms/getaudit";
+
+  // ===== Mobile menu =====
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }));
+
+  // ===== Form steps =====
+  const step1 = document.getElementById("step1");
+  const step2 = document.getElementById("step2");
+  const progressSteps = document.querySelectorAll(".progress-step");
+  const errorMsg = document.getElementById("errorMsg");
+  const payBtn = document.getElementById("payBtn");
+  const successView = document.getElementById("successView");
+  const formCard = document.getElementById("formCard");
+  const regHead = document.getElementById("regHead");
+
+  let data = { name: "", email: "", phone: "" };
+
+  function setStep(n) {
+    step1.classList.toggle("active", n === 1);
+    step2.classList.toggle("active", n === 2);
+    progressSteps.forEach(p => p.classList.toggle("active", Number(p.dataset.step) <= n));
+    errorMsg.classList.remove("show");
+  }
+
+  step1.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!name || !email || !phone) {
+      alert("Please fill in name, email and phone.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    data = { name, email, phone };
+    document.getElementById("reviewName").textContent = name;
+    document.getElementById("reviewEmail").textContent = email;
+    document.getElementById("reviewPhone").textContent = phone;
+    setStep(2);
+    document.getElementById("formCard").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  document.getElementById("backBtn").addEventListener("click", () => setStep(1));
+
+  // ===== Submit to Google Sheets =====
+  payBtn.addEventListener("click", () => {
+    // Open the ₹1 payment page first so the browser allows it as a user-initiated action
+    window.open(PAYMENT_URL, "_blank", "noopener");
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({
+      name: data.name,
+      email: data.email,
+      phone: data.phone
+    });
+
+    payBtn.disabled = true;
+    errorMsg.classList.remove("show");
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError())
+      .finally(() => { payBtn.disabled = false; });
+  });
+
+  function showSuccess() {
+    const ref = "VYR-2026-" + String(Math.floor(1000 + Math.random() * 9000));
+    document.getElementById("refCode").textContent = ref;
+    document.getElementById("successName").textContent = data.name;
+
+    formCard.style.display = "none";
+    regHead.style.display = "none";
+    successView.classList.add("show");
+    successView.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function showError() {
+    errorMsg.classList.add("show");
+  }
+</script>
+
+</body>
+</html>
