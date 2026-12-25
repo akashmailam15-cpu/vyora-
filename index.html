@@ -999,14 +999,14 @@
       </div>
       <div class="cta-side">
         <div class="price-row">
-          <span class="price">₹1</span>
+          <span class="price">Free</span>
           <span class="price-note">Registration</span>
         </div>
-        <a class="btn btn-primary" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">
-          Start Registration — ₹1
+        <a class="btn btn-primary" href="#register">
+          Start Free Registration
           <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
         </a>
-        <p class="cta-fine">Interest registration fee. Workshop pricing and scheduling will be discussed separately.</p>
+        <p class="cta-fine">No payment required to register interest. Workshop pricing and scheduling will be discussed separately.</p>
       </div>
     </div>
   </section>
@@ -1026,7 +1026,7 @@
           </div>
           <div class="progress-step" data-step="2">
             <div class="progress-bar"></div>
-            <div class="progress-label">02 · Coordinator &amp; ₹1 Fee</div>
+            <div class="progress-label">02 · Review &amp; Confirm</div>
           </div>
         </div>
       </div>
@@ -1062,22 +1062,22 @@
 
         <!-- Step 2 -->
         <div class="step" id="step2">
-          <h3 class="fieldset-title">Coordinator &amp; ₹1 Fee</h3>
+          <h3 class="fieldset-title">Review &amp; Confirm</h3>
 
           <div class="fee-box">
             <div class="summary">
-              <strong>Interest registration fee</strong>
-              Workshop pricing and scheduling will be discussed separately.
+              <strong>Free interest registration</strong>
+              No payment required. Workshop pricing and scheduling will be discussed separately.
             </div>
-            <div class="amount">₹1</div>
+            <div class="amount">Free</div>
           </div>
 
           <p class="muted" style="font-size:14px;margin-bottom:24px;">Registering as <strong id="reviewName" style="color:var(--text);font-weight:600;"></strong> (<span id="reviewEmail"></span>, <span id="reviewPhone"></span>).</p>
 
           <div class="step-actions">
             <button type="button" class="back" id="backBtn">← Back</button>
-            <button type="button" class="btn btn-primary" id="payBtn">
-              Pay ₹1 &amp; Confirm
+            <button type="button" class="btn btn-primary" id="submitBtn">
+              Submit Registration
               <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
             </button>
           </div>
@@ -1094,7 +1094,7 @@
             </div>
             <span class="eyebrow">REGISTRATION RECEIVED</span>
             <h2>Your Institution Is Confirmed.</h2>
-            <p>Thank you for initiating a partnership conversation with VYORA. Your ₹1 interest registration has been recorded.</p>
+            <p>Thank you for initiating a partnership conversation with VYORA. Your free interest registration has been recorded.</p>
           </div>
 
           <div class="ref-box">
@@ -1155,7 +1155,6 @@
 <script>
   // ===== Configuration =====
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7pXsrdxKi2lnteLfgoc5203bmWby0KPQMYMGxmtXwsSOcM58-4e3iU4mXuwglnaqvhw/exec";
-  const PAYMENT_URL = "https://payments.cashfree.com/forms/getaudit";
 
   // ===== Mobile menu =====
   const menuBtn = document.getElementById("menuBtn");
@@ -1174,7 +1173,7 @@
   const step2 = document.getElementById("step2");
   const progressSteps = document.querySelectorAll(".progress-step");
   const errorMsg = document.getElementById("errorMsg");
-  const payBtn = document.getElementById("payBtn");
+  const submitBtn = document.getElementById("submitBtn");
   const successView = document.getElementById("successView");
   const formCard = document.getElementById("formCard");
   const regHead = document.getElementById("regHead");
@@ -1214,23 +1213,20 @@
   document.getElementById("backBtn").addEventListener("click", () => setStep(1));
 
   // ===== Submit to Google Sheets =====
-  payBtn.addEventListener("click", () => {
-    // Open the ₹1 payment page first so the browser allows it as a user-initiated action
-    window.open(PAYMENT_URL, "_blank", "noopener");
-
+  submitBtn.addEventListener("click", () => {
     const url = SCRIPT_URL + "?" + new URLSearchParams({
       name: data.name,
       email: data.email,
       phone: data.phone
     });
 
-    payBtn.disabled = true;
+    submitBtn.disabled = true;
     errorMsg.classList.remove("show");
 
     fetch(url, { method: "GET", mode: "no-cors" })
       .then(() => showSuccess())
       .catch(() => showError())
-      .finally(() => { payBtn.disabled = false; });
+      .finally(() => { submitBtn.disabled = false; });
   });
 
   function showSuccess() {
